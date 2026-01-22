@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- NYC skyline background -->
+  <rect width="512" height="512" fill="#1a1a2e"/>
+
+  <!-- Statue of Liberty simplified -->
+  <g fill="#16b6f3">
+    <!-- Base -->
+    <rect x="80" y="400" width="60" height="80" fill="#0f3460"/>
+    <!-- Body -->
+    <rect x="95" y="320" width="30" height="80" fill="#16b6f3"/>
+    <!-- Arm with torch -->
+    <rect x="105" y="280" width="10" height="40" fill="#16b6f3"/>
+    <circle cx="110" cy="270" r="15" fill="#ffd700"/>
+    <!-- Crown -->
+    <path d="M 95 310 L 90 300 L 95 305 L 100 295 L 105 305 L 110 295 L 115 305 L 120 300 L 125 310 Z" fill="#16b6f3"/>
+  </g>
+
+  <!-- Empire State Building -->
+  <g fill="#e94560">
+    <rect x="220" y="200" width="80" height="280" fill="#533483"/>
+    <rect x="240" y="160" width="40" height="40" fill="#533483"/>
+    <rect x="255" y="120" width="10" height="40" fill="#533483"/>
+    <!-- Windows -->
+    <rect x="230" y="220" width="10" height="10" fill="#ffd700" opacity="0.8"/>
+    <rect x="250" y="220" width="10" height="10" fill="#ffd700" opacity="0.8"/>
+    <rect x="270" y="220" width="10" height="10" fill="#ffd700" opacity="0.8"/>
+    <rect x="230" y="250" width="10" height="10" fill="#ffd700" opacity="0.8"/>
+    <rect x="250" y="250" width="10" height="10" fill="#ffd700" opacity="0.8"/>
+    <rect x="270" y="250" width="10" height="10" fill="#ffd700" opacity="0.8"/>
+  </g>
+
+  <!-- Brooklyn Bridge simplified -->
+  <g fill="#16b6f3" opacity="0.8">
+    <rect x="350" y="380" width="8" height="100" fill="#16b6f3"/>
+    <rect x="420" y="380" width="8" height="100" fill="#16b6f3"/>
+    <rect x="340" y="420" width="100" height="4" fill="#16b6f3"/>
+    <!-- Cables -->
+    <path d="M 354 380 Q 389 360 424 380" stroke="#16b6f3" stroke-width="2" fill="none"/>
+  </g>
+
+  <!-- NYC text -->
+  <text x="256" y="100" font-family="Arial, sans-serif" font-size="60" font-weight="bold" fill="#ffd700" text-anchor="middle">NYC</text>
+  <text x="256" y="140" font-family="Arial, sans-serif" font-size="24" fill="#16b6f3" text-anchor="middle">TRIP 2026</text>
+</svg>

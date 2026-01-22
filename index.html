@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1a1a2e">
+  <meta name="description" content="NYC Trip Travel Journal">
+  <title>NYC Trip</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <header class="app-header">
+      <h1>NYC Trip</h1>
+      <p class="subtitle">Travel Journal</p>
+    </header>
+
+    <nav class="bottom-nav">
+      <button class="nav-item active" data-page="flights">
+        <span class="nav-icon">✈️</span>
+        <span class="nav-label">Flights</span>
+      </button>
+      <button class="nav-item" data-page="hotel">
+        <span class="nav-icon">🏨</span>
+        <span class="nav-label">Stay</span>
+      </button>
+      <button class="nav-item" data-page="itinerary">
+        <span class="nav-icon">📍</span>
+        <span class="nav-label">Itinerary</span>
+      </button>
+      <button class="nav-item" data-page="wishlist">
+        <span class="nav-icon">💫</span>
+        <span class="nav-label">Wishlist</span>
+      </button>
+    </nav>
+
+    <main class="pages">
+      <!-- Flights Page -->
+      <section id="flights" class="page active">
+        <h2>Flights</h2>
+        <div class="flight-cards">
+          <!-- Flight cards will be populated by JS -->
+        </div>
+      </section>
+
+      <!-- Hotel Page -->
+      <section id="hotel" class="page">
+        <h2>Where We're Staying</h2>
+        <div class="hotel-info">
+          <!-- Hotel info will be populated by JS -->
+        </div>
+      </section>
+
+      <!-- Itinerary Page -->
+      <section id="itinerary" class="page">
+        <h2>Itinerary</h2>
+        <div class="days-container">
+          <!-- Days will be populated by JS -->
+        </div>
+      </section>
+
+      <!-- Wishlist Page -->
+      <section id="wishlist" class="page">
+        <h2>Wishlist</h2>
+        <div class="wishlist-container">
+          <!-- Wishlist items will be populated by JS -->
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
