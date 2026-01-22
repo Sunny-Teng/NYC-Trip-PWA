@@ -1,4 +1,4 @@
-const CACHE_NAME = 'nyc-trip-v1';
+const CACHE_NAME = 'nyc-trip-v3';
 const ASSETS = [
   '/',
   '/index.html',
@@ -6,8 +6,10 @@ const ASSETS = [
   '/app.js',
   '/data.js',
   '/manifest.json',
+  '/icons/icon.svg',
   '/icons/icon-192.png',
-  '/icons/icon-512.png'
+  '/icons/icon-512.png',
+  '/icons/apple-touch-icon.png'
 ];
 
 // Install event - cache assets

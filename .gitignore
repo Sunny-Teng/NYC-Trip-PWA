@@ -15,7 +15,11 @@ __pycache__/
 
 # Local development
 serve.py
+generate-icons.js
+package.json
+package-lock.json
 
 # Environment variables
 .env
 .env.local
+.vercel

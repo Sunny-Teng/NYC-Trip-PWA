@@ -104,10 +104,19 @@ function renderHotel() {
   `;
 }
 
+// Reset itinerary to default order
+function resetItinerary() {
+  if (confirm('Reset itinerary to original order? This will also clear all visited checkmarks.')) {
+    state.itinerary = JSON.parse(JSON.stringify(TRIP_DATA.itinerary));
+    saveState();
+    renderItinerary();
+  }
+}
+
 // Render Itinerary
 function renderItinerary() {
   const container = document.querySelector('.days-container');
-  container.innerHTML = state.itinerary.map(day => `
+  container.innerHTML = `<button class="reset-btn" onclick="resetItinerary()">Reset to Original Order</button>` + state.itinerary.map(day => `
     <div class="day-section" data-day="${day.day}">
       <div class="day-header">
         <span class="day-title">${day.title}</span>
@@ -152,26 +161,97 @@ function toggleVisited(itemId) {
   renderItinerary();
 }
 
-// Drag and Drop for reordering
+// Touch-friendly Drag and Drop for reordering
+let draggedItem = null;
+let draggedClone = null;
+let touchStartY = 0;
+let touchCurrentY = 0;
+let originalContainer = null;
+
 function setupDragAndDrop() {
   const items = document.querySelectorAll('.itinerary-item');
   const containers = document.querySelectorAll('.day-items');
 
   items.forEach(item => {
-    item.addEventListener('dragstart', () => {
+    // Desktop drag events
+    item.addEventListener('dragstart', (e) => {
       item.classList.add('dragging');
+      draggedItem = item;
     });
 
     item.addEventListener('dragend', () => {
       item.classList.remove('dragging');
+      draggedItem = null;
       updateItineraryOrder();
     });
+
+    // Touch events for mobile
+    const handle = item.querySelector('.drag-handle');
+    if (handle) {
+      handle.addEventListener('touchstart', (e) => {
+        e.preventDefault();
+        draggedItem = item;
+        originalContainer = item.parentElement;
+        touchStartY = e.touches[0].clientY;
+
+        // Create visual clone
+        draggedClone = item.cloneNode(true);
+        draggedClone.classList.add('drag-clone');
+        draggedClone.style.position = 'fixed';
+        draggedClone.style.width = item.offsetWidth + 'px';
+        draggedClone.style.left = item.getBoundingClientRect().left + 'px';
+        draggedClone.style.top = item.getBoundingClientRect().top + 'px';
+        draggedClone.style.zIndex = '1000';
+        draggedClone.style.opacity = '0.9';
+        draggedClone.style.pointerEvents = 'none';
+        document.body.appendChild(draggedClone);
+
+        item.classList.add('dragging');
+      }, { passive: false });
+
+      handle.addEventListener('touchmove', (e) => {
+        if (!draggedItem || !draggedClone) return;
+        e.preventDefault();
+
+        touchCurrentY = e.touches[0].clientY;
+        const deltaY = touchCurrentY - touchStartY;
+
+        // Move clone
+        const originalTop = draggedItem.getBoundingClientRect().top;
+        draggedClone.style.top = (originalTop + deltaY) + 'px';
+
+        // Find drop position
+        const containers = document.querySelectorAll('.day-items');
+        containers.forEach(container => {
+          const afterElement = getDragAfterElement(container, touchCurrentY);
+          if (afterElement) {
+            container.insertBefore(draggedItem, afterElement);
+          } else if (isOverContainer(container, touchCurrentY)) {
+            container.appendChild(draggedItem);
+          }
+        });
+      }, { passive: false });
+
+      handle.addEventListener('touchend', () => {
+        if (draggedClone) {
+          draggedClone.remove();
+          draggedClone = null;
+        }
+        if (draggedItem) {
+          draggedItem.classList.remove('dragging');
+          draggedItem = null;
+        }
+        updateItineraryOrder();
+      });
+    }
   });
 
   containers.forEach(container => {
     container.addEventListener('dragover', (e) => {
       e.preventDefault();
       const dragging = document.querySelector('.dragging');
+      if (!dragging) return;
+
       const afterElement = getDragAfterElement(container, e.clientY);
 
       if (afterElement) {
@@ -181,6 +261,11 @@ function setupDragAndDrop() {
       }
     });
   });
+}
+
+function isOverContainer(container, y) {
+  const rect = container.getBoundingClientRect();
+  return y >= rect.top && y <= rect.bottom;
 }
 
 function getDragAfterElement(container, y) {
